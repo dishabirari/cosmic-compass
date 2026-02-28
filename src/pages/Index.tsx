@@ -1,13 +1,34 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import ProblemSection from "@/components/ProblemSection";
+import AboutSection from "@/components/AboutSection";
+import HowItWorksSection from "@/components/HowItWorksSection";
+import BenefitsSection from "@/components/BenefitsSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
+import ServicesSection from "@/components/ServicesSection";
+import Footer from "@/components/Footer";
+import ReportFormModal from "@/components/ReportFormModal";
 
 const Index = () => {
+  const [modalOpen, setModalOpen] = useState(false);
+  const openModal = () => setModalOpen(true);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <>
+      <Navbar onCtaClick={openModal} />
+      <main>
+        <HeroSection onCtaClick={openModal} />
+        <ProblemSection />
+        <AboutSection />
+        <HowItWorksSection />
+        <BenefitsSection onCtaClick={openModal} />
+        <TestimonialsSection />
+        <ServicesSection onCtaClick={openModal} />
+      </main>
+      <Footer />
+      <ReportFormModal open={modalOpen} onClose={() => setModalOpen(false)} />
+    </>
   );
 };
 
